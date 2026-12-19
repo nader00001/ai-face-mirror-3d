@@ -1,4 +1,15 @@
 import { Component } from '@angular/core';
+import { FaceExpression } from './models/face-expression.enum';
+
+/** Maps the expression detected by the webcam AI to the avatar animation keys. */
+const DETECTED_TO_ANIMATION: Record<FaceExpression, string> = {
+  [FaceExpression.HAPPY]: 'rire',
+  [FaceExpression.SAD]: 'triste',
+  [FaceExpression.ANGRY]: 'colere',
+  [FaceExpression.SURPRISED]: 'surpris',
+  [FaceExpression.DISGUSTED]: 'degout',
+  [FaceExpression.NEUTRAL]: 'neutre'
+};
 
 @Component({
   selector: 'app-root',
@@ -28,6 +39,8 @@ export class AppComponent {
   currentExpression = 'neutre';
   selectedModel = 'assets/models/n_anniversary_40.glb';
   showControls = true;
+  /** When true, the avatar mirrors the user's face captured by the webcam. */
+  cameraMode = false;
   showWireframe = false;
   isLoading = false;
   loadingProgress = 0;
@@ -66,6 +79,15 @@ export class AppComponent {
     console.error('Failed to load model:', error);
     this.isLoading = false;
     alert(`Le modèle n'a pas pu être chargé. Erreur: ${error.message}`);
+  }
+
+  toggleCamera(): void {
+    this.cameraMode = !this.cameraMode;
+    this.currentExpression = 'neutre';
+  }
+
+  onExpressionDetected(expression: FaceExpression): void {
+    this.currentExpression = DETECTED_TO_ANIMATION[expression] ?? 'neutre';
   }
 
   toggleControls(): void {

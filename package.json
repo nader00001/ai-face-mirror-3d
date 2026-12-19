@@ -1,5 +1,5 @@
 {
-  "name": "facial-expression-translator",
+  "name": "grimaces-3d",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
@@ -40,5 +40,8 @@
     "sass": "^1.86.3",
     "sass-loader": "^16.0.5",
     "typescript": "~5.1.3"
+  },
+  "browser": {
+    "fs": false
   }
 }

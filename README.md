@@ -1,27 +1,55 @@
-# FacialExpressionTranslator
+# Grimaces 3D — AI facial expression mirror
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.2.16.
+![Deploy](https://github.com/nader00001/Grimaces-3-D/actions/workflows/deploy.yml/badge.svg)
+![Angular](https://img.shields.io/badge/Angular-16-DD0031)
+![Three.js](https://img.shields.io/badge/Three.js-0.155-000000)
+![face-api.js](https://img.shields.io/badge/AI-face--api.js-4f46e5)
 
-## Development server
+**Live demo:** https://nader00001.github.io/Grimaces-3-D/
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+A 3D avatar that **mirrors your facial expressions in real time**. The webcam stream is analysed in the browser by pre-trained neural networks (face detection, 68 facial landmarks, expression classification); the dominant expression drives the animation of a Three.js avatar. Expressions can also be triggered manually — the interface was designed for children (Arabic labels) to learn to recognise emotions.
 
-## Code scaffolding
+## ✨ Features
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- **Real-time expression recognition** in the browser with `face-api.js` (TinyFaceDetector + landmarks + expression net) — no server, no image ever leaves the device.
+- **Confidence threshold** and change-only events, so the avatar does not flicker between expressions.
+- **3D rendering with Three.js**: GLB avatar, per-expression animations (laugh, sad, surprised, angry, disgusted, running, playing).
+- Detection loop runs **outside Angular's zone** to keep change detection cheap.
+- Manual mode with expression buttons (double-click to reset).
+- Automatic **build & deployment to GitHub Pages** with GitHub Actions.
 
-## Build
+## 🏗️ Architecture
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+```
+src/app/
+├── services/
+│   ├── face-detection.service.ts     Loads the neural networks once, detects the face & expressions
+│   ├── expression-mapper.service.ts  Picks the dominant expression (with confidence threshold)
+│   └── scene-manager.service.ts      Three.js scene helpers
+├── modules/
+│   ├── face-detector/                Webcam capture + detection loop → emits expression changes
+│   └── face-visualizer/              Three.js avatar & animations
+└── app.component.*                   Camera / manual modes
+```
 
-## Running unit tests
+```mermaid
+flowchart LR
+    Cam[Webcam] --> FD[FaceDetector<br/>face-api.js]
+    FD -->|dominant expression| App[AppComponent]
+    Buttons[Manual buttons] --> App
+    App -->|expression| Viz[FaceVisualizer<br/>Three.js]
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## 🚀 Run locally
 
-## Running end-to-end tests
+```bash
+npm install
+npm start        # http://localhost:4200 — allow camera access, then click "Imiter mon visage (IA)"
+```
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+The neural-network weights are loaded from the jsDelivr CDN, so an internet connection is required.
 
-## Further help
+## 📦 Credits
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+- [face-api.js](https://github.com/justadudewhohacks/face-api.js) — pre-trained face & expression models (MIT).
+- 3D avatars: free third-party GLB models.

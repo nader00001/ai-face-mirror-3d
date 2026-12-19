@@ -26,6 +26,11 @@ export class ExpressionMapperService {
       color: 0xff3300,
       animation: 'shake'
     },
+    [FaceExpression.DISGUSTED]: {
+      scale: [1, 0.95, 1],
+      color: 0x66aa33,
+      animation: 'shake'
+    },
     [FaceExpression.NEUTRAL]: {
       scale: [1, 1, 1],
       color: 0xffaa00,
@@ -37,25 +42,21 @@ export class ExpressionMapperService {
     return this.expressionMap[expression] || this.expressionMap[FaceExpression.NEUTRAL];
   }
 
-  getDominantExpression(expressions: FaceExpressions): FaceExpression {
-    const expressionValues = {
-      [FaceExpression.HAPPY]: expressions.happy,
-      [FaceExpression.SAD]: expressions.sad,
-      [FaceExpression.ANGRY]: expressions.angry,
-      [FaceExpression.SURPRISED]: expressions.surprised,
-      [FaceExpression.NEUTRAL]: expressions.neutral
-    };
+  /**
+   * Returns the most probable expression, or NEUTRAL when the model is not confident enough
+   * (avoids the avatar flickering between expressions on ambiguous frames).
+   */
+  getDominantExpression(expressions: FaceExpressions, minConfidence = 0.6): FaceExpression {
+    const candidates: [FaceExpression, number][] = [
+      [FaceExpression.HAPPY, expressions.happy],
+      [FaceExpression.SAD, expressions.sad],
+      [FaceExpression.ANGRY, expressions.angry],
+      [FaceExpression.SURPRISED, expressions.surprised],
+      [FaceExpression.DISGUSTED, expressions.disgusted],
+      [FaceExpression.NEUTRAL, expressions.neutral]
+    ];
 
-    let maxProbability = 0;
-    let dominantExpression = FaceExpression.NEUTRAL;
-
-    (Object.keys(expressionValues) as FaceExpression[]).forEach(expression => {
-      if (expressionValues[expression] > maxProbability) {
-        maxProbability = expressionValues[expression];
-        dominantExpression = expression;
-      }
-    });
-
-    return dominantExpression;
+    const [best, probability] = candidates.reduce((a, b) => (b[1] > a[1] ? b : a));
+    return probability >= minConfidence ? best : FaceExpression.NEUTRAL;
   }
 }

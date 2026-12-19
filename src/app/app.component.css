@@ -136,3 +136,18 @@ h1 {
     margin-top: 5px;
   }
 }
+
+.camera-toggle {
+  margin-bottom: 0.75rem;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 999px;
+  background: #4f46e5;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.camera-toggle.active {
+  background: #dc2626;
+}

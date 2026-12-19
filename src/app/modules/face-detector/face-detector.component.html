@@ -1,1 +1,10 @@
-<p>face-detector works!</p>
+<div class="detector">
+  <video #video muted playsinline></video>
+
+  <p class="status" [ngSwitch]="state">
+    <span *ngSwitchCase="'loading'">Chargement des modèles d'IA…</span>
+    <span *ngSwitchCase="'running'">Expression détectée : <strong>{{ current ?? '…' }}</strong></span>
+    <span *ngSwitchCase="'no-camera'">Caméra inaccessible : autorisez l'accès à la webcam.</span>
+    <span *ngSwitchCase="'error'">La détection n'a pas pu démarrer.</span>
+  </p>
+</div>
