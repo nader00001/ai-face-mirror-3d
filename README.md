@@ -1,11 +1,11 @@
-# Grimaces 3D — AI facial expression mirror
+# AI Face Mirror 3D — AI facial expression mirror
 
-![Deploy](https://github.com/nader00001/Grimaces-3-D/actions/workflows/deploy.yml/badge.svg)
+![Deploy](https://github.com/nader00001/ai-face-mirror-3d/actions/workflows/deploy.yml/badge.svg)
 ![Angular](https://img.shields.io/badge/Angular-16-DD0031)
 ![Three.js](https://img.shields.io/badge/Three.js-0.155-000000)
 ![face-api.js](https://img.shields.io/badge/AI-face--api.js-4f46e5)
 
-**Live demo:** https://nader00001.github.io/Grimaces-3-D/
+**Live demo:** https://nader00001.github.io/ai-face-mirror-3d/
 
 A 3D avatar that **mirrors your facial expressions in real time**. The webcam stream is analysed in the browser by pre-trained neural networks (face detection, 68 facial landmarks, expression classification); the dominant expression drives the animation of a Three.js avatar. Expressions can also be triggered manually — the interface was designed for children (Arabic labels) to learn to recognise emotions.
 
